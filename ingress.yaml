@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: browserless
+  namespace: browserless
+  annotations:
+    nginx.org/websocket-services: browserless
+spec:
+  ingressClassName: nginx
+  tls:
+  - hosts:
+    - browserless.apps.k8s.juouyang.com
+  rules:
+  - host: browserless.apps.k8s.juouyang.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: browserless
+            port:
+              number: 3000
